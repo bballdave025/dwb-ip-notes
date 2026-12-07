@@ -42,14 +42,47 @@ Distinguish:
 
 Retirement is not the primary separation event of interest. Treat it as a competing event, recognizing that forced or premature retirement may be difficult to identify. Do not silently treat labor-force withdrawal as successful reemployment.
 
-Under stationary employment entry and finite mean spell length, the equilibrium elapsed-tenure density is proportional to the spell survival function, f_A(a) = S_T(a) / E[T]. It can therefore obscure multimodality in completed spell durations. Do not use current-tenure histograms or completed-spell-only averages as unbiased estimates of eventual job duration.
+Under stationary employment entry, finite positive mean spell length, and representative cross-sectional sampling of ongoing spells, the equilibrium elapsed-tenure density is proportional to the spell survival function:
+
+$$
+f_A(a)=\frac{S_T(a)}{\mathbb{E}[T]},\qquad S_T(a)=\Pr(T>a),\quad a\geq 0.
+$$
+
+Notation (time measured in years):
+
+- $T$: nonnegative random variable for total employment-spell duration until any exit, including retirement, in this sampling identity.
+- $A$: random variable for elapsed tenure in a currently ongoing spell, sampled at equilibrium.
+- $a$: a particular elapsed-tenure value (years).
+- $f_A(a)$: probability density of elapsed tenure at $a$ (inverse years).
+- $S_T(a)$: survival function of total spell duration, i.e. the probability that the spell lasts longer than $a$ (dimensionless).
+- $\Pr(\cdot)$: probability operator.
+- $\mathbb{E}[\cdot]$: expectation operator (population mean); $\mathbb{E}[T]$ is mean total spell duration (years).
+
+The density $f_A(a)$ is nonincreasing under these assumptions and can therefore obscure multimodality in completed spell durations. Cause-specific exit distributions require separate competing-risk analysis. Do not use current-tenure histograms or completed-spell-only averages as unbiased estimates of eventual job duration.
 
 ## 4. First experiment when resumed (small, reproducible MVP)
 
 1. Retrieve and version official [BLS Employee Tenure](https://www.bls.gov/news.release/tenure.htm) tables, including a historical release available in 2023 ([2022 survey](https://www.bls.gov/news.release/archives/tenure_09222022.htm)). Record definitions, survey dates, populations, units, and weights.
 2. Reproduce the reported median and plot the frequency and frequency density using actual bin widths. Mark open-ended bins explicitly. Estimate the arithmetic mean only with documented within-bin and tail assumptions; report sensitivity. Verify preliminary conversational calculations against original tables before publishing.
 3. Build a synthetic demonstration showing how distinct spell-duration distributions, including a bimodal mixture, can yield similar elapsed-tenure distributions. Demonstrate the effects of length bias, right-censoring, and competing retirement events. Label all simulated data.
-4. Construct a transparent salary–security model. With constant employed annual wage w, alternating employment duration T and unemployment duration U, and no earnings while unemployed, the renewal-reward baseline is annualized earnings = w E[T] / (E[T] + E[U]), assuming finite means and a stable regenerative process. Compare secure and insecure positions across parameters, then optionally extend to benefits, wage growth, search costs, and risk aversion.
+4. Construct a transparent salary–security model. With constant annual wage while employed, alternating employment and unemployment spells, and no earnings while unemployed, the renewal-reward baseline is
+
+   $$
+   \overline{Y}=w\frac{\mathbb{E}[T]}{\mathbb{E}[T]+\mathbb{E}[U]}.
+   $$
+
+   Notation and units:
+
+   - $\overline{Y}$: long-run annualized earnings (USD/year).
+   - $w$: constant annual wage while employed (USD/year).
+   - $T$: random variable representing employment-spell duration (years), here in the alternating employment–unemployment model.
+   - $U$: random variable representing the following unemployment-spell duration (years).
+   - $\mathbb{E}[\cdot]$: expectation operator (population mean).
+   - $\mathbb{E}[T]$: mean employment duration (years).
+   - $\mathbb{E}[U]$: mean unemployment duration (years).
+   - The ratio $\mathbb{E}[T]/(\mathbb{E}[T]+\mathbb{E}[U])$ is the long-run proportion of time employed (dimensionless).
+
+   Assume a stable regenerative process with finite means and a positive mean cycle length. Compare secure and insecure positions across parameters, then optionally extend to benefits, wage growth, search costs, and risk aversion. This baseline does not model permanent labor-force exits or retirement.
 
 Deliver one notebook and a short README with figures, reproducible source retrieval, assumptions, and limitations. A clean descriptive or simulation result is sufficient for the first portfolio release; do not require a causal result.
 
